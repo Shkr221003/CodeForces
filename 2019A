@@ -1,0 +1,52 @@
+
+import java.util.Scanner;
+
+public class Main {
+
+    static int countRed(int[] a, int left, int right, int limit) {
+        int count = 0;
+        boolean previousSelected = false;
+
+        for (int i = left; i <= right; i++) {
+            if (a[i] <= limit && !previousSelected) {
+                count++;
+                previousSelected = true;
+            } else {
+                previousSelected = false;
+            }
+        }
+
+        return count;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int t = sc.nextInt();
+
+        while (t-- > 0) {
+            int n = sc.nextInt();
+            int[] a = new int[n];
+
+            for (int i = 0; i < n; i++) {
+                a[i] = sc.nextInt();
+            }
+
+            int answer = 0;
+
+            for (int i = 0; i < n; i++) {
+                int left = countRed(a, 0, i - 2, a[i]);
+                int right = countRed(a, i + 2, n - 1, a[i]);
+
+                int totalRed = 1 + left + right;
+                int score = a[i] + totalRed;
+
+                answer = Math.max(answer, score);
+            }
+
+            System.out.println(answer);
+        }
+
+        sc.close();
+    }
+}
