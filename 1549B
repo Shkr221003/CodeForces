@@ -1,0 +1,46 @@
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int t = sc.nextInt();
+
+        while (t-- > 0) {
+            int n = sc.nextInt();
+
+            char[] a = sc.next().toCharArray();
+            char[] b = sc.next().toCharArray();
+
+            int ans = 0;
+
+            for (int i = 0; i < n; i++) {
+
+                if (b[i] == '1') {
+
+                    // Check left position
+                    if (i > 0 && a[i - 1] == '1') {
+                        ans++;
+                        a[i - 1] = '0';
+                    }
+
+                    // Check straight position
+                    else if (a[i] == '0') {
+                        ans++;
+                    }
+
+                    // Check right position
+                    else if (i < n - 1 && a[i + 1] == '1') {
+                        ans++;
+                        a[i + 1] = '0';
+                    }
+                }
+            }
+
+            System.out.println(ans);
+        }
+
+        sc.close();
+    }
+}
