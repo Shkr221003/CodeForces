@@ -1,0 +1,25 @@
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int t = sc.nextInt();
+
+        while (t-- > 0) {
+            long n = sc.nextLong();
+
+            long ans = 1;
+
+            while (n > 3) {
+                n /= 4;
+                ans *= 2;
+            }
+
+            System.out.println(ans);
+        }
+
+        sc.close();
+    }
+}
