@@ -1,0 +1,33 @@
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int q = sc.nextInt();
+
+        String s = sc.next();
+
+        int[] prefix = new int[n + 1];
+
+        // Build prefix sum
+        for (int i = 1; i <= n; i++) {
+            int value = s.charAt(i - 1) - 'a' + 1;
+            prefix[i] = prefix[i - 1] + value;
+        }
+
+        // Answer queries
+        while (q-- > 0) {
+            int l = sc.nextInt();
+            int r = sc.nextInt();
+
+            int ans = prefix[r] - prefix[l - 1];
+
+            System.out.println(ans);
+        }
+
+        sc.close();
+    }
+}
