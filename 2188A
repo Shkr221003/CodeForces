@@ -1,0 +1,45 @@
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int t = sc.nextInt();
+
+        while (t-- > 0) {
+            int n = sc.nextInt();
+
+            ArrayList<Integer> p = new ArrayList<>();
+            boolean[] used = new boolean[n + 1];
+
+            p.add(1);
+            p.add(n);
+
+            used[1] = true;
+            used[n] = true;
+
+            for (int i = n - 2; i >= 1; i--) {
+                int prev = p.get(p.size() - 1);
+
+                if (prev - i >= 1 && !used[prev - i]) {
+                    p.add(prev - i);
+                    used[prev - i] = true;
+                } else {
+                    p.add(prev + i);
+                    used[prev + i] = true;
+                }
+            }
+
+            Collections.reverse(p);
+
+            for (int x : p) {
+                System.out.print(x + " ");
+            }
+
+            System.out.println();
+        }
+
+        sc.close();
+    }
+}
