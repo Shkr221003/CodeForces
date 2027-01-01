@@ -1,0 +1,40 @@
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int t = sc.nextInt();
+
+        while (t-- > 0) {
+            int a = sc.nextInt();
+            int b = sc.nextInt();
+            int c = sc.nextInt();
+
+            // Sort the three numbers
+            if (a > b) {
+                int temp = a;
+                a = b;
+                b = temp;
+            }
+
+            if (b > c) {
+                int temp = b;
+                b = c;
+                c = temp;
+            }
+
+            if (a > b) {
+                int temp = a;
+                a = b;
+                b = temp;
+            }
+
+            // Find minimum possible range
+            System.out.println(Math.min(c - a, b));
+        }
+
+        sc.close();
+    }
+}
